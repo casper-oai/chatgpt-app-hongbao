@@ -18,6 +18,9 @@ type Widget = {
 };
 
 type DescriptorMeta = {
+  ui: {
+    resourceUri: string;
+  };
   "openai/outputTemplate": string;
   "openai/toolInvocation/invoking": string;
   "openai/toolInvocation/invoked": string;
@@ -31,7 +34,7 @@ type InvocationMeta = {
 
 type ResourceContent = {
   uri: string;
-  mimeType: "text/html+skybridge";
+  mimeType: "text/html;profile=mcp-app";
   text: string;
   _meta: DescriptorMeta;
 };
@@ -83,6 +86,9 @@ function readWidgetHtml(assetsDir: string, uiName: string): string {
 
 function descriptorMeta(widget: Widget): DescriptorMeta {
   return {
+    ui: {
+      resourceUri: widget.templateUri,
+    },
     "openai/outputTemplate": widget.templateUri,
     "openai/toolInvocation/invoking": widget.invoking,
     "openai/toolInvocation/invoked": widget.invoked,
@@ -151,7 +157,7 @@ export function createWidgetCatalog(
     uri: widget.templateUri,
     name: widget.title,
     description: `${widget.title} widget markup`,
-    mimeType: "text/html+skybridge",
+    mimeType: "text/html;profile=mcp-app",
     _meta: descriptorMeta(widget),
   }));
 
@@ -159,7 +165,7 @@ export function createWidgetCatalog(
     uriTemplate: widget.templateUri,
     name: widget.title,
     description: `${widget.title} widget markup`,
-    mimeType: "text/html+skybridge",
+    mimeType: "text/html;profile=mcp-app",
     _meta: descriptorMeta(widget),
   }));
 
@@ -176,7 +182,7 @@ export function createWidgetCatalog(
 
       return {
         uri: widget.templateUri,
-        mimeType: "text/html+skybridge",
+        mimeType: "text/html;profile=mcp-app",
         // Read latest asset HTML on each request so UI rebuilds are reflected
         // without requiring an MCP server restart.
         text: readWidgetHtml(assetsDir, widget.uiName),

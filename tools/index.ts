@@ -1,14 +1,16 @@
 import type { ToolDefinition } from "../utils/define-tool";
-import pizzaAlbumsTool from "./pizza-albums";
-import pizzaCarouselTool from "./pizza-carousel";
-import pizzaListTool from "./pizza-list";
-import pizzaMapTool from "./pizza-map";
-import pizzaShopTool from "./pizza-shop";
+import createGroupTool from "./create-group";
+import getGroupHistoryTool from "./get-group-history";
+import getWalletSummaryTool from "./get-wallet-summary";
+import joinGroupTool from "./join-group";
+import openHongbaoTool from "./open-hongbao";
+import sendHongbaoTool from "./send-hongbao";
 
 export const toolDefinitions: ToolDefinition[] = [
-  pizzaMapTool,
-  pizzaCarouselTool,
-  pizzaAlbumsTool,
-  pizzaListTool,
-  pizzaShopTool,
+  createGroupTool,
+  joinGroupTool,
+  sendHongbaoTool,
+  openHongbaoTool,
+  getWalletSummaryTool,
+  getGroupHistoryTool,
 ];

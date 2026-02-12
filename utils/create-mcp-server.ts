@@ -17,6 +17,10 @@ type CreateMcpServerOptions = {
   name: string;
   version: string;
   widgetCatalog: WidgetCatalog;
+  resolveSessionUserId: (args: {
+    openaiSession: string | undefined;
+    openaiSubject: string | undefined;
+  }) => string;
 };
 
 export function createMcpServer(options: CreateMcpServerOptions): Server {
@@ -83,7 +87,27 @@ export function createMcpServer(options: CreateMcpServerOptions): Server {
       }
 
       const input = invocation.tool.input.parse(request.params.arguments ?? {});
-      const result = await invocation.tool.handler(input);
+      const rawMeta = (request.params as { _meta?: unknown })._meta;
+      const callMeta =
+        rawMeta && typeof rawMeta === "object"
+          ? (rawMeta as Record<string, unknown>)
+          : undefined;
+      const openaiSession =
+        typeof callMeta?.["openai/session"] === "string"
+          ? callMeta["openai/session"]
+          : undefined;
+      const openaiSubject =
+        typeof callMeta?.["openai/subject"] === "string"
+          ? callMeta["openai/subject"]
+          : undefined;
+      const sessionUserId = options.resolveSessionUserId({
+        openaiSession,
+        openaiSubject,
+      });
+      const result = await invocation.tool.handler(input, {
+        sessionUserId,
+        callMeta,
+      });
 
       return {
         ...result,

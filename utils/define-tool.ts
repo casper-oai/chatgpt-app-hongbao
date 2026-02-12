@@ -13,6 +13,11 @@ export type ToolResponse = {
   structuredContent: Record<string, unknown>;
 };
 
+export type ToolHandlerContext = {
+  sessionUserId: string;
+  callMeta: Record<string, unknown> | undefined;
+};
+
 export type ToolDefinition = {
   name: string;
   title: string;
@@ -23,13 +28,19 @@ export type ToolDefinition = {
   ui: string;
   invoking: string;
   invoked: string;
-  handler: (input: unknown) => ToolResponse | Promise<ToolResponse>;
+  handler: (
+    input: unknown,
+    context: ToolHandlerContext,
+  ) => ToolResponse | Promise<ToolResponse>;
 };
 
 export function defineTool<TInput extends z.ZodTypeAny>(
   tool: Omit<ToolDefinition, "input" | "inputSchema" | "handler"> & {
     input: TInput;
-    handler: (input: z.infer<TInput>) => ToolResponse | Promise<ToolResponse>;
+    handler: (
+      input: z.infer<TInput>,
+      context: ToolHandlerContext,
+    ) => ToolResponse | Promise<ToolResponse>;
   },
 ): ToolDefinition {
   const rawSchema = zodToJsonSchema(tool.input, {

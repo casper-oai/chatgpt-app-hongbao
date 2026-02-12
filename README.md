@@ -1,6 +1,6 @@
-# Apps SDK Pizzaz Examples
+# Apps SDK Hongbao App
 
-Focused Apps SDK + MCP example centered on Pizzaz widgets.
+Focused Apps SDK + MCP example centered on a multi-user Hongbao app.
 
 ## Project layout
 
@@ -14,7 +14,7 @@ Focused Apps SDK + MCP example centered on Pizzaz widgets.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22+ (uses built-in `node:sqlite`)
 - pnpm
 
 ## Install
@@ -93,6 +93,8 @@ Run MCP server:
 ```bash
 pnpm run mcp:start
 ```
+
+The app persists backend state in `data/hongbao.sqlite`.
 
 Run MCP server in watch mode:
 
